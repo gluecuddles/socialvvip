@@ -206,7 +206,25 @@ const fill = (s, l) => s.replace(/\{name\}/g, (l.contact_info || {}).name || l.e
   .replace(/\{reply\}/g, l.suggested_response || "");
 
 function reachOut(l, post) {
-  const c = l.contact_info || {};
+  const c = l.contact_info || {}, b = l.business_info || {};
+  if (b.source === "google_places") {
+    const mail = `mailto:?subject=${encodeURIComponent(b.email_subject || "")}&body=${encodeURIComponent(b.email_body || "")}`;
+    return `<h3>How to reach them</h3>
+      <div class="action reach">
+        <p>Business found through its public Google listing. <b>Send the first message yourself</b>; find the email on their website's contact page. If they say no, record an opt-out in Telegram.</p>
+        <dl><dt>Business</dt><dd>${esc(l.business_name || "—")} · ${esc(b.vertical || "")}, ${esc(b.city || "")}</dd>
+          <dt>Google rating</dt><dd>${esc(b.rating)}★ from ${esc(b.review_count)} reviews <span class="muted">(checked ${esc(b.checked_at || "")})</span></dd>
+          <dt>Phone</dt><dd>${esc(c.phone || "—")}</dd>
+          <dt>Website</dt><dd>${c.website ? `<a href="${esc(c.website)}" target="_blank" rel="noopener noreferrer">${esc(c.website)}</a>` : "—"}</dd>
+          <dt>Google Maps</dt><dd>${b.maps_url ? `<a href="${esc(b.maps_url)}" target="_blank" rel="noopener noreferrer">Open listing</a>` : "—"}</dd>
+          <dt>Themes</dt><dd>${esc((b.themes || []).join(", ") || "—")}</dd>
+          ${b.possible_policy_issues ? `<dt>Worth checking</dt><dd>${esc(b.possible_policy_issues)}</dd>` : ""}
+          <dt>Outreach</dt><dd>${esc(l.outreach_status || "new")} · owner ${esc(l.owner_label || "—")}</dd></dl>
+        <b>Email</b><input class="copy-src" value="${esc(b.email_subject || "")}" readonly><textarea class="copy-src" rows="10" readonly>${esc(b.email_body || "")}</textarea>
+        <div class="row"><a class="btn" href="${esc(mail)}">Open in email</a><button class="secondary" data-copy>Copy email</button></div>
+        <b>Call opener</b><textarea class="copy-src" rows="3" readonly>${esc(b.call_opener || "")}</textarea>
+        <div class="row"><button class="secondary" data-copy>Copy call opener</button></div></div>`;
+  }
   if (c.email || c.phone) {
     const t = TPL.email[l.service_id] || TPL.email._default;
     const subject = fill(t.subject, l), body = fill(t.body, l);
@@ -234,7 +252,8 @@ function reachOut(l, post) {
 
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-copy]"); if (!b) return;
-  const src = [...b.closest(".reach").querySelectorAll("textarea.copy-src")].pop();
+  const all = [...b.closest(".reach").querySelectorAll("textarea.copy-src")];
+  const src = all.filter((x) => x.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING).pop() || all.pop();
   try { await navigator.clipboard.writeText(src.value); b.textContent = "Copied"; } catch (_) { src.select(); }
 });
 
