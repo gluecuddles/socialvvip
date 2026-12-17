@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c1f24; background: #f6f7f9; }
+.top { padding: 18px 24px; background: #111827; }
+.brand { color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; letter-spacing: .3px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px; }
+.hero h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; margin: 18px 0 8px; }
+.hero p { font-size: 18px; color: #4b5563; max-width: 680px; margin: 0 0 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; color: inherit; text-decoration: none; }
+.card:hover { border-color: #2563eb; box-shadow: 0 4px 14px rgba(37, 99, 235, .08); }
+.card h2 { font-size: 18px; margin: 0 0 8px; }
+.card p { color: #4b5563; margin: 0 0 14px; flex: 1; }
+.card span { color: #2563eb; font-weight: 600; }
+.two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 28px; align-items: start; }
+@media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+.info h2, form h2 { font-size: 18px; margin: 0 0 10px; }
+.info ul { padding-left: 20px; margin: 0 0 22px; }
+.info ul.no li { color: #6b7280; }
+form { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 22px; }
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 14px; }
+label em { font-weight: 400; color: #6b7280; font-style: normal; }
+input, select, textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #93c5fd; border-color: #2563eb; }
+label.check { display: flex; gap: 10px; font-weight: 400; align-items: flex-start; }
+label.check input { width: auto; margin-top: 4px; }
+.hp { position: absolute; left: -9999px; }
+.warn { font-size: 13px; color: #92400e; background: #fffbeb; border-radius: 8px; padding: 8px 10px; }
+button { width: 100%; padding: 12px; font: inherit; font-weight: 700; color: #fff; background: #2563eb; border: 0; border-radius: 8px; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+#msg { min-height: 1.4em; color: #b91c1c; margin: 10px 0 0; }
+.foot { max-width: 1040px; margin: 30px auto; padding: 0 24px 30px; font-size: 13px; color: #6b7280; }

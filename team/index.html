@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src 'self' https://njkeaenxgelieoqeuuoe.supabase.co wss://njkeaenxgelieoqeuuoe.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGB SLOP Sales Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="templates.js"></script>
+</head>
+<body>
+<div id="toast" hidden></div>
+
+<!-- Sign in -->
+<section id="view-login" class="center" hidden>
+  <form id="login-form" class="card narrow">
+    <h1>LGB SLOP</h1>
+    <p class="muted">Sales dashboard. Invite only.</p>
+    <label>Email <input type="email" id="login-email" required autocomplete="username"></label>
+    <label>Password <input type="password" id="login-password" required autocomplete="current-password"></label>
+    <button type="submit">Sign in</button>
+    <button type="button" class="link" id="forgot">Forgot password?</button>
+  </form>
+</section>
+
+<!-- Set password (invite / recovery links land here) -->
+<section id="view-setpw" class="center" hidden>
+  <form id="setpw-form" class="card narrow">
+    <h1>Set your password</h1>
+    <p class="muted">At least 10 characters. Only you will know it.</p>
+    <label>New password <input type="password" id="pw1" minlength="10" required autocomplete="new-password"></label>
+    <label>Repeat <input type="password" id="pw2" minlength="10" required autocomplete="new-password"></label>
+    <button type="submit">Save password</button>
+  </form>
+</section>
+
+<!-- App -->
+<section id="view-app" hidden>
+  <header>
+    <strong>LGB SLOP</strong>
+    <nav id="tabs"></nav>
+    <span id="me" class="muted"></span>
+    <button class="link" id="signout">Sign out</button>
+  </header>
+  <main id="main"></main>
+</section>
+
+<!-- Lead drawer -->
+<aside id="drawer" hidden>
+  <button class="link close" id="drawer-close">Close ✕</button>
+  <div id="drawer-body"></div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
